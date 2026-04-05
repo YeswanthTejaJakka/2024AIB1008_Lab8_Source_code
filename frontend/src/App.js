@@ -21,7 +21,8 @@ function App() {
   const handlePredict = async () => {
     try {
         // Change from http://localhost:5000/predict to 8000
-        const response = await fetch('http://127.0.0.1:8000/predict', {
+        const backendUrl = `http://${window.location.hostname}:8000/predict`;
+        const response = await fetch(backendUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ hours: parseFloat(hours) }),
